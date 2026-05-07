@@ -1,0 +1,16 @@
+{
+  "appId": "com.tecseguro.app",
+  "appName": "TecSeguro",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#08090c",
+      "showSpinner": false
+    }
+  }
+}

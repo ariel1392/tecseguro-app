@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecSeguro</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0b0c10;--panel:#14161d;--panel2:#1b1e27;--panel3:#252937;
+      --text:#f7f7fb;--muted:#a5a8b5;--faint:#676b79;--line:rgba(255,255,255,.09);
+      --orange:#ff6b1a;--orange2:#e75a0a;--orangeSoft:rgba(255,107,26,.16);
+      --green:#20c997;--greenSoft:rgba(32,201,151,.14);--yellow:#f6b84b;--red:#ef5b5b;
+      --blue:#4c9aff;--purple:#9187ff;--radius:16px;--shadow:0 24px 70px rgba(0,0,0,.38)
+    }
+    body{min-height:100vh;background:linear-gradient(135deg,#08090c 0%,#12141b 52%,#160e09 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+    button,input,textarea,select{font:inherit}
+    button{border:0;cursor:pointer}
+    .app{min-height:100vh;display:grid;grid-template-columns:280px minmax(0,1fr);gap:0}
+    .side{position:sticky;top:0;height:100vh;padding:22px;background:rgba(12,13,18,.82);backdrop-filter:blur(18px);border-right:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;margin-bottom:22px}
+    .mark{width:42px;height:42px;border-radius:14px;background:var(--orange);display:grid;place-items:center;box-shadow:0 14px 30px rgba(255,107,26,.28)}
+    .mark i{font-size:24px;color:white}
+    .brand h1{font-size:18px;letter-spacing:0}
+    .brand p{font-size:12px;color:var(--muted);margin-top:2px}
+    .role{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);padding:5px;border:1px solid var(--line);border-radius:14px;margin-bottom:22px}
+    .role button{height:38px;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:700}
+    .role button.active{background:var(--orange);color:white}
+    .nav{display:grid;gap:7px}
+    .nav button{height:44px;border-radius:12px;background:transparent;color:var(--muted);display:flex;align-items:center;gap:11px;padding:0 12px;font-weight:700;text-align:left}
+    .nav button i{font-size:20px}
+    .nav button.active{background:var(--orangeSoft);color:var(--text);outline:1px solid rgba(255,107,26,.28)}
+    .side-card{position:absolute;left:22px;right:22px;bottom:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+    .side-card .mini{font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;font-weight:800;letter-spacing:.7px}
+    .online{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px var(--greenSoft)}
+    .main{padding:28px;min-width:0}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .title small{color:var(--muted);font-size:13px;font-weight:700}
+    .title h2{font-size:30px;line-height:1.1;margin-top:5px;letter-spacing:0}
+    .actions{display:flex;align-items:center;gap:10px}
+    .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--orangeSoft);color:#ff9b62;border:1px solid rgba(255,107,26,.3);font-weight:900}
+    .status-pill{height:38px;display:flex;align-items:center;gap:8px;border-radius:20px;padding:0 13px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:800}
+    .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.85fr);gap:18px;align-items:start}
+    .panel{background:rgba(20,22,29,.92);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .panel-pad{padding:18px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .section-title h3{font-size:16px}
+    .section-title span{font-size:12px;color:var(--muted);font-weight:700}
+    .search{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:0 12px;height:44px}
+    .search i{color:var(--faint);font-size:20px}
+    .search input{flex:1;background:transparent;border:0;outline:0;color:var(--text);min-width:0}
+    .chips{display:flex;gap:8px;overflow:auto;padding-bottom:3px;margin:14px 0 16px}
+    .chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;height:34px;padding:0 14px;font-size:12px;font-weight:800}
+    .chip.active{background:var(--orange);border-color:var(--orange);color:white}
+    .cards{display:grid;gap:10px}
+    .tech-card,.job-card,.metric,.request-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .tech-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+    .tech-card.selected{border-color:rgba(255,107,26,.55);background:linear-gradient(135deg,rgba(255,107,26,.12),rgba(27,30,39,.95))}
+    .tech-avatar{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:900;border:1px solid rgba(255,255,255,.08)}
+    .a-green{background:var(--greenSoft);color:var(--green)}.a-blue{background:rgba(76,154,255,.14);color:var(--blue)}.a-purple{background:rgba(145,135,255,.14);color:var(--purple)}.a-yellow{background:rgba(246,184,75,.14);color:var(--yellow)}
+    .tech-info{min-width:0}
+    .tech-info h4{font-size:15px;margin-bottom:3px}
+    .tech-info p{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .badge{display:inline-flex;align-items:center;gap:4px;height:22px;border-radius:999px;padding:0 8px;font-size:11px;font-weight:900}
+    .ok{background:var(--greenSoft);color:var(--green)}.pro{background:var(--orangeSoft);color:#ff9b62}.warn{background:rgba(246,184,75,.14);color:var(--yellow)}.danger{background:rgba(239,91,91,.14);color:var(--red)}
+    .price{text-align:right;font-weight:900;color:var(--text);white-space:nowrap}
+    .price small{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-top:2px}
+    .btn{height:42px;border-radius:12px;padding:0 14px;background:var(--panel3);border:1px solid var(--line);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:900}
+    .btn i{font-size:18px}.btn.primary{background:var(--orange);border-color:var(--orange);color:white}.btn.ghost{background:transparent;color:var(--muted)}.btn.green{background:var(--green);border-color:var(--green);color:#07120f}.btn.red{background:rgba(239,91,91,.1);border-color:rgba(239,91,91,.35);color:var(--red)}
+    .map{height:360px;position:relative;overflow:hidden;background:#141720;border-bottom:1px solid var(--line)}
+    .map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(rgba(255,107,26,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,26,.07) 1px,transparent 1px);background-size:22px 22px,22px 22px,92px 92px,92px 92px}
+    .road-h,.road-v{position:absolute;background:#272b38;border:1px solid rgba(255,255,255,.04)}.road-h{left:-8%;right:-8%;height:9px}.road-v{top:-8%;bottom:-8%;width:9px}
+    .pin,.tech-dot{position:absolute;transform:translate(-50%,-50%);z-index:2}
+    .pin{display:grid;gap:6px;justify-items:center}.pin .bubble{width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--orange);display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,107,26,.38)}.pin i{transform:rotate(45deg);color:white;font-size:19px}
+    .pin span{font-size:11px;background:rgba(20,22,29,.95);border:1px solid var(--line);padding:4px 8px;border-radius:8px;white-space:nowrap}
+    .tech-dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:3px solid var(--bg);box-shadow:0 10px 24px rgba(0,0,0,.32)}
+    .detail-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .detail-head .tech-avatar{width:62px;height:62px;font-size:18px}
+    .detail-head h3{font-size:20px}.detail-head p{color:var(--muted);font-size:13px;margin-top:4px}
+    .detail-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+    .mini-stat{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px}
+    .mini-stat span{font-size:11px;color:var(--muted);font-weight:800}.mini-stat strong{display:block;margin-top:4px;font-size:18px}
+    .form{display:grid;gap:12px}
+    .field label{display:block;font-size:11px;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}
+    .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:12px;outline:0}
+    .field textarea{min-height:86px;resize:vertical}
+    .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+    .seg button{height:40px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-weight:900}
+    .seg button.active{background:var(--greenSoft);border-color:rgba(32,201,151,.35);color:var(--green)}
+    .tabs{display:flex;gap:8px;margin-bottom:14px;overflow:auto}
+    .tab{height:36px;border-radius:999px;padding:0 13px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:900}.tab.active{color:white;background:var(--orange);border-color:var(--orange)}
+    .job-card{display:grid;gap:10px}.job-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.job-top h4{font-size:15px}.job-top p,.job-card p{font-size:12px;color:var(--muted);line-height:1.5}.job-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.metric span{font-size:11px;color:var(--muted);font-weight:800}.metric strong{display:block;font-size:24px;margin-top:5px}
+    .toast{position:fixed;right:22px;bottom:22px;background:var(--panel);border:1px solid rgba(255,107,26,.35);box-shadow:var(--shadow);border-radius:14px;padding:13px 15px;display:none;z-index:20;font-weight:800}.toast.show{display:block}
+    .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+    @media (max-width:980px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.side-card{position:static;margin-top:16px}.main{padding:18px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.nav{grid-template-columns:repeat(3,1fr)}.nav button{justify-content:center}.nav button span{display:none}}
+    @media (max-width:560px){.top{align-items:flex-start;flex-direction:column}.title h2{font-size:25px}.tech-card{grid-template-columns:auto minmax(0,1fr)}.price{grid-column:1/-1;text-align:left}.metrics{grid-template-columns:1fr}.actions{width:100%;justify-content:space-between}.map{height:300px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="mark"><i class="ti ti-shield-check"></i></div>
+        <div><h1>TecSeguro</h1><p>Servicios tecnicos verificados</p></div>
+      </div>
+      <div class="role">
+        <button id="roleClient" class="active" type="button">Cliente</button>
+        <button id="roleTech" type="button">Tecnico</button>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-card">
+        <div class="mini">Estado del sistema</div>
+        <div class="online"><span class="dot"></span><span id="systemStatus">4 tecnicos cerca</span></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <div class="title"><small id="eyebrow"></small><h2 id="pageTitle"></h2></div>
+        <div class="actions"><div class="status-pill" id="quickStatus"></div><div class="avatar" id="avatar">MR</div></div>
+      </header>
+      <section id="view"></section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const technicians=[
+      {id:"jp",name:"Juan Perez",initials:"JP",role:"Electricista residencial",cat:"Electricista",rating:4.9,reviews:38,price:800,eta:8,dist:1.2,verified:true,pro:false,color:"a-green",x:27,y:30,specialties:["Instalaciones","Paneles","Emergencias"],bio:"Especialista en instalaciones residenciales, breakers, inversores y diagnostico electrico."},
+      {id:"cg",name:"Carlos Garcia",initials:"CG",role:"Tecnico PC & Redes",cat:"PC & Laptop",rating:5.0,reviews:61,price:700,eta:12,dist:2.0,verified:true,pro:true,color:"a-blue",x:62,y:34,specialties:["Laptop","Redes","Camaras IP"],bio:"Soporte tecnico para oficinas, redes cableadas, Wi-Fi, laptops y mantenimiento preventivo."},
+      {id:"am",name:"Ana Martinez",initials:"AM",role:"Plomeria general",cat:"Plomero",rating:4.8,reviews:44,price:650,eta:16,dist:2.7,verified:true,pro:false,color:"a-purple",x:72,y:57,specialties:["Fugas","Bombas","Banos"],bio:"Soluciones de plomeria para hogares, deteccion de fugas y reparaciones rapidas."},
+      {id:"rv",name:"Roberto Vargas",initials:"RV",role:"A/C & Refrigeracion",cat:"A/C",rating:4.7,reviews:29,price:900,eta:18,dist:3.1,verified:true,pro:true,color:"a-yellow",x:29,y:60,specialties:["Split","Mantenimiento","Refrigeracion"],bio:"Instalacion, limpieza profunda y reparacion de aire acondicionado residencial y comercial."}
+    ];
+    const serviceTypes=["Instalacion electrica","Reparacion de panel","Reparacion de laptop","Instalacion de red","Plomeria general","Mantenimiento A/C"];
+    const seedJobs=[
+      {id:"seed1",technicianId:"jp",client:"Maria Rodriguez",title:"Instalacion electrica",address:"Los Rios, Santo Domingo",description:"Instalar tomacorrientes y revisar breaker principal.",urgency:"Normal",status:"En progreso",createdAt:"Hoy 10:00 AM"},
+      {id:"seed2",technicianId:"cg",client:"Maria Rodriguez",title:"Reparacion de laptop",address:"Zona Colonial",description:"La laptop no enciende luego de una caida.",urgency:"Urgente",status:"Pendiente",createdAt:"Hoy 11:00 AM"},
+      {id:"seed3",technicianId:"rv",client:"Maria Rodriguez",title:"Instalacion A/C",address:"Piantini",description:"Servicio completado exitosamente.",urgency:"Normal",status:"Completado",createdAt:"Ayer"}
+    ];
+    const state={
+      role:"cliente",view:"home",selectedTech:"cg",query:"",category:"Todos",urgency:"Normal",serviceTab:"Activos",techTab:"Activos",
+      techAvailability:localStorage.getItem("tecseguroAvailability")||"Disponible",
+      jobs:JSON.parse(localStorage.getItem("tecseguroJobs")||"null")||seedJobs
+    };
+    const $=id=>document.getElementById(id);
+    const money=n=>"RD$"+Number(n).toLocaleString("es-DO");
+    const tech=id=>technicians.find(t=>t.id===id)||technicians[0];
+    const save=()=>localStorage.setItem("tecseguroJobs",JSON.stringify(state.jobs));
+    const toast=msg=>{const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)};
+
+    function setRole(role){state.role=role;state.view=role==="cliente"?"home":"techHome";$("roleClient").classList.toggle("active",role==="cliente");$("roleTech").classList.toggle("active",role==="tecnico");render()}
+    function go(view){state.view=view;render();window.scrollTo({top:0,behavior:"smooth"})}
+    function setSelectedTech(id){state.selectedTech=id;state.view="detail";render()}
+    function statusBadge(status){
+      const cls=status==="Completado"?"ok":status==="Pendiente"?"warn":status==="Cancelado"?"danger":"ok";
+      return `<span class="badge ${cls}">${status}</span>`;
+    }
+    function filteredTechs(){
+      const q=state.query.trim().toLowerCase();
+      return technicians.filter(t=>(state.category==="Todos"||t.cat===state.category)&&(!q||[t.name,t.role,t.cat,t.specialties.join(" ")].join(" ").toLowerCase().includes(q)));
+    }
+    function navItems(){
+      return state.role==="cliente"
+        ? [["home","Inicio","ti-home"],["map","Mapa","ti-map"],["services","Servicios","ti-list-check"],["profile","Perfil","ti-user"]]
+        : [["techHome","Panel","ti-layout-dashboard"],["jobs","Trabajos","ti-tool"],["techProfile","Perfil","ti-user"]];
+    }
+    function renderShell(){
+      $("nav").innerHTML=navItems().map(([id,label,icon])=>`<button type="button" class="${state.view===id?"active":""}" onclick="go('${id}')"><i class="ti ${icon}"></i><span>${label}</span></button>`).join("");
+      $("avatar").textContent=state.role==="cliente"?"MR":"CG";
+      $("systemStatus").textContent=state.role==="cliente"?`${filteredTechs().length} tecnicos cerca`:state.techAvailability;
+      $("quickStatus").innerHTML=state.role==="cliente"?`<i class="ti ti-map-pin"></i> Santo Domingo`:`<span class="dot"></span> ${state.techAvailability}`;
+      const titles={
+        home:["Cliente","Encuentra un tecnico"],
+        map:["Mapa en vivo","Tecnicos cerca de ti"],
+        detail:["Perfil tecnico","Detalle y contratacion"],
+        request:["Nueva solicitud","Cuéntanos que necesitas"],
+        services:["Cliente","Mis servicios"],
+        profile:["Cuenta","Maria Rodriguez"],
+        techHome:["Tecnico","Panel de trabajo"],
+        jobs:["Tecnico","Mis trabajos"],
+        techProfile:["Cuenta tecnica","Carlos Garcia"]
+      };
+      const [eyebrow,title]=titles[state.view]||titles.home;$("eyebrow").textContent=eyebrow;$("pageTitle").textContent=title;
+    }
+    function render(){renderShell();const views={home, map, detail, request, services, profile, techHome, jobs, techProfile};$("view").innerHTML=views[state.view]();}
+
+    function techCard(t,selected=false){
+      return `<button class="tech-card ${selected?"selected":""}" type="button" onclick="setSelectedTech('${t.id}')">
+        <div class="tech-avatar ${t.color}">${t.initials}</div>
+        <div class="tech-info"><h4>${t.name}</h4><p>${t.role} · ${t.dist} km · llega en ${t.eta} min</p>
+          <div class="badges"><span class="badge ok"><i class="ti ti-shield-check"></i> Verificado</span>${t.pro?`<span class="badge pro"><i class="ti ti-crown"></i> PRO</span>`:""}<span class="badge warn"><i class="ti ti-star-filled"></i> ${t.rating.toFixed(1)} (${t.reviews})</span></div>
+        </div>
+        <div class="price">${money(t.price)}<small>por hora</small></div>
+      </button>`;
+    }
+    function home(){
+      const cats=["Todos",...new Set(technicians.map(t=>t.cat))];
+      return `<div class="grid">
+        <div class="panel panel-pad">
+          <div class="section-title"><h3>Disponibles ahora</h3><span>${filteredTechs().length} resultados</span></div>
+          <div class="search"><i class="ti ti-search"></i><input value="${state.query}" placeholder="Buscar electricista, laptop, plomero..." oninput="state.query=this.value;render()"></div>
+          <div class="chips">${cats.map(c=>`<button class="chip ${state.category===c?"active":""}" type="button" onclick="state.category='${c}';render()">${c}</button>`).join("")}</div>
+          <div class="cards">${filteredTechs().map(t=>techCard(t,t.id===state.selectedTech)).join("")||`<div class="empty">No hay tecnicos con ese filtro.</div>`}</div>
+        </div>
+        <div>${mapPanel()}${quickRequestPanel()}</div>
+      </div>`;
+    }
+    function mapPanel(){
+      return `<div class="panel" style="margin-bottom:18px">
+        <div class="map">
+          <div class="road-h" style="top:28%;height:7px"></div><div class="road-h" style="top:48%;height:10px"></div><div class="road-h" style="top:68%;height:8px"></div>
+          <div class="road-v" style="left:24%;width:7px"></div><div class="road-v" style="left:42%;width:10px"></div><div class="road-v" style="left:64%;width:7px"></div><div class="road-v" style="left:76%;width:8px"></div>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><line x1="42%" y1="42%" x2="${tech(state.selectedTech).x}%" y2="${tech(state.selectedTech).y}%" stroke="rgba(255,107,26,.42)" stroke-width="2" stroke-dasharray="7,5"/></svg>
+          <div class="pin" style="left:42%;top:42%"><div class="bubble"><i class="ti ti-user"></i></div><span>Tu ubicacion</span></div>
+          ${technicians.map(t=>`<button class="tech-dot ${t.color}" style="left:${t.x}%;top:${t.y}%" onclick="state.selectedTech='${t.id}';render()" title="${t.name}">${t.initials}</button>`).join("")}
+        </div>
+        <div class="panel-pad">${techCard(tech(state.selectedTech),true)}<button class="btn primary" type="button" style="width:100%;margin-top:12px" onclick="go('request')"><i class="ti ti-send"></i> Solicitar este tecnico</button></div>
+      </div>`;
+    }
+    function quickRequestPanel(){
+      const t=tech(state.selectedTech);
+      return `<div class="panel panel-pad">
+        <div class="section-title"><h3>Servicio rapido</h3><span>${t.eta} min</span></div>
+        <p style="color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:14px">${t.bio}</p>
+        <div class="detail-list"><div class="mini-stat"><span>Precio base</span><strong>${money(t.price)}/h</strong></div><div class="mini-stat"><span>Rating</span><strong>${t.rating.toFixed(1)}★</strong></div></div>
+        <button class="btn primary" type="button" style="width:100%" onclick="go('request')"><i class="ti ti-calendar-plus"></i> Crear solicitud</button>
+      </div>`;
+    }
+    function map(){return `<div class="grid"><div>${mapPanel()}</div><div class="panel panel-pad"><div class="section-title"><h3>Mas cercanos</h3><span>Actualizado ahora</span></div><div class="cards">${technicians.slice().sort((a,b)=>a.eta-b.eta).map(t=>techCard(t,t.id===state.selectedTech)).join("")}</div></div></div>`}
+    function detail(){
+      const t=tech(state.selectedTech);
+      return `<div class="grid"><div class="panel panel-pad">
+        <div class="detail-head"><div class="tech-avatar ${t.color}">${t.initials}</div><div><h3>${t.name}</h3><p>${t.role} · Santo Domingo</p><div class="badges"><span class="badge ok"><i class="ti ti-shield-check"></i> Verificado</span>${t.pro?`<span class="badge pro"><i class="ti ti-crown"></i> PRO</span>`:""}<span class="badge warn">${t.rating.toFixed(1)}★</span></div></div></div>
+        <p style="color:var(--muted);line-height:1.6">${t.bio}</p>
+        <div class="chips">${t.specialties.map(s=>`<span class="chip active">${s}</span>`).join("")}</div>
+        <div class="detail-list"><div class="mini-stat"><span>Precio</span><strong>${money(t.price)}/h</strong></div><div class="mini-stat"><span>Llegada</span><strong>${t.eta} min</strong></div><div class="mini-stat"><span>Resenas</span><strong>${t.reviews}</strong></div><div class="mini-stat"><span>Distancia</span><strong>${t.dist} km</strong></div></div>
+        <div class="job-actions"><button class="btn ghost" onclick="toast('Chat simulado abierto')"><i class="ti ti-message"></i> Chat</button><button class="btn primary" onclick="go('request')"><i class="ti ti-send"></i> Solicitar</button></div>
+      </div><div>${mapPanel()}</div></div>`;
+    }
+    function request(){
+      const t=tech(state.selectedTech);
+      return `<div class="grid"><div class="panel panel-pad">
+        <div class="section-title"><h3>Solicitud para ${t.name}</h3><span>${money(t.price)}/h</span></div>
+        <form class="form" onsubmit="createJob(event)">
+          <div class="field"><label>Tipo de servicio</label><select id="jobTitle">${serviceTypes.map(s=>`<option>${s}</option>`).join("")}</select></div>
+          <div class="field"><label>Descripcion</label><textarea id="jobDescription" required placeholder="Describe el problema, marca/modelo o detalles importantes"></textarea></div>
+          <div class="field"><label>Direccion</label><input id="jobAddress" required placeholder="Calle, sector, ciudad"></div>
+          <div class="field"><label>Urgencia</label><div class="seg">${["Normal","Urgente","Emergencia"].map(u=>`<button type="button" class="${state.urgency===u?"active":""}" onclick="state.urgency='${u}';render()">${u}</button>`).join("")}</div></div>
+          <button class="btn primary" type="submit"><i class="ti ti-send"></i> Enviar solicitud</button>
+        </form>
+      </div><div>${quickRequestPanel()}</div></div>`;
+    }
+    function createJob(e){
+      e.preventDefault();
+      state.jobs.unshift({id:"job"+Date.now(),technicianId:state.selectedTech,client:"Maria Rodriguez",title:$("jobTitle").value,address:$("jobAddress").value,description:$("jobDescription").value,urgency:state.urgency,status:"Pendiente",createdAt:"Ahora"});
+      save();toast("Solicitud enviada");state.view="services";render();
+    }
+    function services(){
+      const jobs=state.jobs.filter(j=>state.serviceTab==="Activos"?["Pendiente","Confirmado","En progreso"].includes(j.status):state.serviceTab==="Historial"?j.status==="Completado":j.status==="Cancelado");
+      return `<div class="panel panel-pad"><div class="tabs">${["Activos","Historial","Cancelados"].map(t=>`<button class="tab ${state.serviceTab===t?"active":""}" onclick="state.serviceTab='${t}';render()">${t}</button>`).join("")}</div><div class="cards">${jobs.map(jobCard).join("")||`<div class="empty">No hay servicios en esta vista.</div>`}</div></div>`;
+    }
+    function jobCard(j){
+      const t=tech(j.technicianId);
+      return `<div class="job-card"><div class="job-top"><div><h4>${j.title}</h4><p>${j.createdAt} · ${j.address}</p></div>${statusBadge(j.status)}</div><p>${j.description}</p><div class="badges"><span class="badge pro">${j.urgency}</span><span class="badge ok">${t.name}</span></div><div class="job-actions">${j.status==="Pendiente"?`<button class="btn red" onclick="setJobStatus('${j.id}','Cancelado')"><i class="ti ti-x"></i> Cancelar</button>`:""}${j.status==="En progreso"?`<button class="btn primary" onclick="setJobStatus('${j.id}','Completado')"><i class="ti ti-star"></i> Finalizar y valorar</button>`:""}<button class="btn ghost" onclick="toast('Mensaje simulado enviado')"><i class="ti ti-message"></i> Mensaje</button></div></div>`;
+    }
+    function setJobStatus(id,status){const j=state.jobs.find(x=>x.id===id);if(j){j.status=status;save();toast("Estado actualizado");render()}}
+    function profile(){
+      const active=state.jobs.filter(j=>["Pendiente","Confirmado","En progreso"].includes(j.status)).length;
+      return `<div class="panel panel-pad"><div class="detail-head"><div class="avatar" style="width:66px;height:66px">MR</div><div><h3>Maria Rodriguez</h3><p>Cliente · Santo Domingo</p></div></div><div class="metrics"><div class="metric"><span>Servicios</span><strong>${state.jobs.length}</strong></div><div class="metric"><span>Activos</span><strong>${active}</strong></div><div class="metric"><span>Resenas</span><strong>3</strong></div><div class="metric"><span>Direccion</span><strong>SD</strong></div></div><div class="cards"><button class="tech-card" onclick="go('services')"><div class="tech-avatar a-green"><i class="ti ti-list-check"></i></div><div class="tech-info"><h4>Mis servicios</h4><p>Historial, activos y cancelados</p></div></button><button class="tech-card" onclick="toast('Modulo de direcciones pendiente')"><div class="tech-avatar a-blue"><i class="ti ti-map-pin"></i></div><div class="tech-info"><h4>Mis direcciones</h4><p>Casa, oficina y ubicaciones frecuentes</p></div></button></div></div>`;
+    }
+    function techHome(){
+      const pending=state.jobs.filter(j=>j.technicianId==="cg"&&j.status==="Pendiente");
+      const month=state.jobs.filter(j=>j.technicianId==="cg"&&j.status==="Completado").length+18;
+      return `<div class="metrics"><div class="metric"><span>Servicios mes</span><strong>${month}</strong></div><div class="metric"><span>Ingresos</span><strong>42K</strong></div><div class="metric"><span>Rating</span><strong style="color:var(--yellow)">5.0★</strong></div><div class="metric"><span>Pendientes</span><strong style="color:var(--orange)">${pending.length}</strong></div></div>
+      <div class="grid"><div class="panel panel-pad"><div class="section-title"><h3>Solicitudes entrantes</h3><span>${pending.length} pendientes</span></div><div class="cards">${pending.map(incomingCard).join("")||`<div class="empty">Sin solicitudes pendientes para Carlos.</div>`}</div></div><div class="panel panel-pad"><div class="section-title"><h3>Trabajo activo</h3><span>Hoy</span></div>${state.jobs.filter(j=>j.technicianId==="cg"&&["Confirmado","En progreso"].includes(j.status)).map(jobCard).join("")||`<div class="empty">No hay trabajo activo.</div>`}</div></div>`;
+    }
+    function incomingCard(j){return `<div class="request-card"><div class="job-top"><div><h4>${j.title}</h4><p>${j.client} · ${j.address} · ${j.createdAt}</p></div><span class="badge pro">${j.urgency}</span></div><p style="color:var(--muted);font-size:13px;line-height:1.5;margin:10px 0">${j.description}</p><div class="job-actions"><button class="btn red" onclick="setJobStatus('${j.id}','Cancelado')"><i class="ti ti-x"></i> Rechazar</button><button class="btn primary" onclick="setJobStatus('${j.id}','Confirmado')"><i class="ti ti-check"></i> Aceptar</button></div></div>`}
+    function jobs(){
+      const jobs=state.jobs.filter(j=>j.technicianId==="cg"&&(state.techTab==="Activos"?["Confirmado","En progreso"].includes(j.status):state.techTab==="Pendientes"?j.status==="Pendiente":j.status==="Completado"));
+      return `<div class="panel panel-pad"><div class="tabs">${["Activos","Pendientes","Historial"].map(t=>`<button class="tab ${state.techTab===t?"active":""}" onclick="state.techTab='${t}';render()">${t}</button>`).join("")}</div><div class="cards">${jobs.map(techJobCard).join("")||`<div class="empty">No hay trabajos en esta vista.</div>`}</div></div>`;
+    }
+    function techJobCard(j){return `<div class="job-card"><div class="job-top"><div><h4>${j.title}</h4><p>${j.client} · ${j.address}</p></div>${statusBadge(j.status)}</div><p>${j.description}</p><div class="job-actions">${j.status==="Pendiente"?`<button class="btn primary" onclick="setJobStatus('${j.id}','Confirmado')">Aceptar</button>`:""}${j.status==="Confirmado"?`<button class="btn primary" onclick="setJobStatus('${j.id}','En progreso')">Iniciar</button>`:""}${j.status==="En progreso"?`<button class="btn green" onclick="setJobStatus('${j.id}','Completado')">Cerrar trabajo</button>`:""}<button class="btn ghost" onclick="toast('Llamada simulada')"><i class="ti ti-phone"></i> Llamar</button></div></div>`}
+    function techProfile(){
+      return `<div class="panel panel-pad"><div class="detail-head"><div class="tech-avatar a-blue" style="width:66px;height:66px">CG</div><div><h3>Carlos Garcia</h3><p>Tecnico PC & Redes · Plan PRO</p><div class="badges"><span class="badge ok">Verificado</span><span class="badge pro">PRO</span></div></div></div><div class="field"><label>Disponibilidad</label><div class="seg"><button class="${state.techAvailability==="Disponible"?"active":""}" onclick="state.techAvailability='Disponible';localStorage.setItem('tecseguroAvailability',state.techAvailability);render()">Disponible</button><button class="${state.techAvailability==="Ocupado"?"active":""}" onclick="state.techAvailability='Ocupado';localStorage.setItem('tecseguroAvailability',state.techAvailability);render()">Ocupado</button><button class="${state.techAvailability==="Fuera"?"active":""}" onclick="state.techAvailability='Fuera';localStorage.setItem('tecseguroAvailability',state.techAvailability);render()">Fuera</button></div></div><div class="metrics" style="margin-top:16px"><div class="metric"><span>Resenas</span><strong>61</strong></div><div class="metric"><span>Rating</span><strong style="color:var(--yellow)">5.0★</strong></div><div class="metric"><span>Este mes</span><strong>18</strong></div><div class="metric"><span>Plan</span><strong>PRO</strong></div></div></div>`;
+    }
+
+    $("roleClient").addEventListener("click",()=>setRole("cliente"));
+    $("roleTech").addEventListener("click",()=>setRole("tecnico"));
+    render();
+  </script>
+</body>
+</html>
